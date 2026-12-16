@@ -8,8 +8,7 @@ public class EnemyBoss : EnemyBase
     [SerializeField] private float horizontalLimit = 1.2f;
     [SerializeField] private Vector2 furyPosition = new Vector2(0f, 2f);
     [SerializeField] private float moveToFuryPositionLerpFactor = 0.8f;
-    [SerializeField] private BoxCollider2D primaryCollider;
-    [SerializeField] private BoxCollider2D secondaryCollider;
+    [SerializeField] private BoxCollider2D collider;
     [SerializeField] private BossWeaponSystem bossWeaponSystem;
 
     private int totalCannons;
@@ -31,8 +30,7 @@ public class EnemyBoss : EnemyBase
         base.Start();
         state = State.Descending;
         rb.linearVelocity = Vector2.down * descendingSpeed;
-        primaryCollider.enabled = false;
-        secondaryCollider.enabled = false;
+        collider.enabled = false;
         if (bossWeaponSystem != null)
         {
             bossWeaponSystem.enabled = false;
@@ -111,8 +109,7 @@ public class EnemyBoss : EnemyBase
         else
         {
             state = State.Fury;
-            primaryCollider.enabled = true;
-            secondaryCollider.enabled = true;
+            collider.enabled = true;
             if (bossWeaponSystem != null)
             {
                 bossWeaponSystem.enabled = true;
