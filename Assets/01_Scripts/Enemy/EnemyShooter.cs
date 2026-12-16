@@ -21,12 +21,29 @@ public class EnemyShooter : MonoBehaviour
         Forward,
     }
 
+    private void Awake()
+    {
+        if (shotParent == null)
+        {
+            GameObject parentObject = GameObject.Find("BulletParent");
+            if (parentObject != null)
+            {
+                shotParent = parentObject.transform;
+            }
+        }
+    }
+
     private void Start()
     {
         GameObject playerObject = GameObject.FindWithTag("Player");
         if (playerObject != null)
         {
             player = playerObject.transform;
+        }
+        else
+        {
+            Debug.LogWarning("PlayerÇ™å©Ç¬Ç©ÇËÇ‹ÇπÇÒÇ≈ÇµÇΩÅB");
+            // Debug.LogError("PlayerÇ™å©Ç¬Ç©ÇËÇ‹ÇπÇÒÇ≈ÇµÇΩÅB");
         }
     }
 
@@ -66,5 +83,26 @@ public class EnemyShooter : MonoBehaviour
     public void SetShooting(bool enable)
     {
         isShooting = enable;
+    }
+
+    public void FireOnceForward(Vector2 direction)
+    {
+        if (shotPrefab == null || weapon == null)
+        {
+            return;
+        }
+
+        Vector3 spawnPosition = shotPoint != null ? shotPoint.position : transform.position;
+        weapon.FireForward(shotPrefab, spawnPosition, direction, shotSpeed, shotParent);
+    }
+
+    public void FireOnceAtPlayer()
+    {
+        if (shotPrefab == null || weapon == null || player == null)
+        {
+            return;
+        }
+
+        weapon.FireAtTarget(shotPrefab, transform.position, player, shotSpeed, shotParent);
     }
 }

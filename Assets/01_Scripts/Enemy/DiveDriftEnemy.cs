@@ -13,12 +13,14 @@ public class DiveDriftEnemy : EnemyBase
     [SerializeField] private float driftGravity = 9.8f;
     [SerializeField] private Vector2 advancedVelocity;
     private Vector2 currentVelocity;
+    private EnemyShooter shooter;
 
     protected override void Start()
     {
         base.Start();
         state = State.Advance;
         currentVelocity = startVelocity;
+        shooter = GetComponent<EnemyShooter>();
     }
 
     protected override void Update()
@@ -48,8 +50,12 @@ public class DiveDriftEnemy : EnemyBase
             float xVel = (playerTransform != null && transform.position.x < playerTransform.position.x)
                 ? advancedVelocity.x : -advancedVelocity.x;
             currentVelocity = new Vector2(xVel, advancedVelocity.y);
-            // stateをDriftAwayに変更
             state = State.DriftAway;
+
+            if (shooter != null)
+            {
+                shooter.FireOnceAtPlayer();
+            }
         }
     }
 

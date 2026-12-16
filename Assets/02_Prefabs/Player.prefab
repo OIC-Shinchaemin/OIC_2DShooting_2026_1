@@ -208,27 +208,27 @@ MonoBehaviour:
       angle: 0
   - weapons:
     - offset: {x: -0.1, y: 0.5}
-      angle: -8
+      angle: 0
     - offset: {x: 0.1, y: 0.5}
+      angle: 0
+  - weapons:
+    - offset: {x: -0.1, y: 0.5}
+      angle: 0
+    - offset: {x: 0, y: 0.5}
+      angle: 0
+    - offset: {x: 0.1, y: 0.5}
+      angle: 0
+  - weapons:
+    - offset: {x: -0.2, y: 0.5}
+      angle: -8
+    - offset: {x: -0.1, y: 0.5}
+      angle: 0
+    - offset: {x: 0, y: 0.5}
+      angle: 0
+    - offset: {x: 0.1, y: 0.5}
+      angle: 0
+    - offset: {x: 0.2, y: 0.5}
       angle: 8
-  - weapons:
-    - offset: {x: -0.15, y: 0.5}
-      angle: -12
-    - offset: {x: 0, y: 0.5}
-      angle: 0
-    - offset: {x: 0.15, y: 0.5}
-      angle: 12
-  - weapons:
-    - offset: {x: -0.3, y: 0.5}
-      angle: -24
-    - offset: {x: -0.15, y: 0.5}
-      angle: -12
-    - offset: {x: 0, y: 0.5}
-      angle: 0
-    - offset: {x: 0.15, y: 0.5}
-      angle: 12
-    - offset: {x: 0.3, y: 0.5}
-      angle: 24
   missileCount: 0
   pMissile: {fileID: 4377765320284911321, guid: e62f9ef448988d140be75520a0399409, type: 3}
   missiles:

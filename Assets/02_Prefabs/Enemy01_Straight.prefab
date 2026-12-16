@@ -1,5 +1,41 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2163785835781318742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8447899102978365982}
+  - component: {fileID: 3197777712404530285}
+  - component: {fileID: 1403864594066764985}
+  - component: {fileID: 2314018739021432906}
+  - component: {fileID: 2411618447684755352}
+  - component: {fileID: 6680496347741154310}
+  m_Layer: 0
+  m_Name: Enemy01_Straight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8447899102978365982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2163785835781318742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3197777712404530285
 SpriteRenderer:
   serializedVersion: 2
@@ -119,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   HP: 5
   startVelocity: {x: 0, y: -2}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!50 &2411618447684755352
 Rigidbody2D:
   serializedVersion: 5
@@ -146,38 +183,25 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!1 &2163785835781318742
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8447899102978365982}
-  - component: {fileID: 3197777712404530285}
-  - component: {fileID: 1403864594066764985}
-  - component: {fileID: 2314018739021432906}
-  - component: {fileID: 2411618447684755352}
-  m_Layer: 0
-  m_Name: Enemy01_Straight
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8447899102978365982
-Transform:
+--- !u!114 &6680496347741154310
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2163785835781318742}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26f6b10fae598d4eb1125788335b805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
+  weapon:
+    offset: {x: 0, y: 0}
+    angle: 0
+  shotPrefab: {fileID: 6161385937042107917, guid: a6c88fd76a62c924cad35f203ae63de7, type: 3}
+  shotSpeed: 3
+  fireInterval: 0.25
+  shotParent: {fileID: 0}
+  isShooting: 0
+  fireMode: 0
+  shotPoint: {fileID: 0}

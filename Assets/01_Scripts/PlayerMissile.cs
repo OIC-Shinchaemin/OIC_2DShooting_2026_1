@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class PlayerMissile : Projectile
 {
-    [Header("----Settings----")]
+    [Header("エフェクト")]
+    [SerializeField] private ParticleSystem particlePrefab;
+    [SerializeField] private Vector2 smokeOffset = new Vector2(0f, -0.35f);
+
+    [Header("設定")]
     [SerializeField] private int damage = 3;              // ミサイルのダメージ
     [SerializeField] private float initialDelay = 0.4f;  // この秒数の間、下に下降する
     [SerializeField] private float speed = 20f;          // ミサイルの速度
@@ -12,6 +16,7 @@ public class PlayerMissile : Projectile
 
     private float timer;
     private Transform target;
+    private ParticleSystem particleInstance;
 
     private enum State
     {
@@ -24,7 +29,13 @@ public class PlayerMissile : Projectile
     protected override void OnAwake()
     {
         state = State.Descending;
-        timer = 0f;
+        timer = 0;
+
+        if (particlePrefab != null)
+        {
+            particleInstance = Instantiate(particlePrefab, transform);
+            particleInstance.transform.localPosition = new Vector3(smokeOffset.x, smokeOffset.y, 0f);
+        }
     }
 
     protected override void Update()
@@ -76,6 +87,11 @@ public class PlayerMissile : Projectile
         rb.linearVelocity = (Vector2)transform.up * speed;
         state = State.Homing;
 
+        if (particleInstance != null)
+        {
+            particleInstance.Play();
+        }
+
         SelectRandomTarget();
     }
 
@@ -118,12 +134,21 @@ public class PlayerMissile : Projectile
 
     private void DestroyMissile()
     {
+        if (particleInstance != null)
+        {
+            particleInstance.transform.SetParent(null, true);
+            particleInstance.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            Destroy(particleInstance.gameObject, particleInstance.main.startLifetime.constantMax);
+        }
+
         base.DestroyProjectile();
     }
 
     // 抽象メソッドの実装
     protected override int GetDamageAmount()
     {
+        //return (int)damage;
+        // return Mathf.RoundToInt(damage);
         return damage;
     }
 }

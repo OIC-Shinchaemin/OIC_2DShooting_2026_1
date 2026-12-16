@@ -150,6 +150,28 @@ MonoBehaviour:
   driftGravity: 9.8
   advancedVelocity: {x: 2, y: -5}
   currentVelocity: {x: 0, y: 0}
+--- !u!114 &6680496347741154311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2163785835781318742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26f6b10fae598d4eb1125788335b805, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
+  weapon:
+    offset: {x: 0, y: 0}
+    angle: 0
+  shotPrefab: {fileID: 6161385937042107917, guid: a6c88fd76a62c924cad35f203ae63de7, type: 3}
+  shotSpeed: 5
+  fireInterval: 0.25
+  shotParent: {fileID: 0}
+  isShooting: 0
+  fireMode: 0
+  shotPoint: {fileID: 0}
 --- !u!1 &2163785835781318742
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +185,7 @@ GameObject:
   - component: {fileID: 1403864594066764985}
   - component: {fileID: 2411618447684755352}
   - component: {fileID: 3804928066885321044}
+  - component: {fileID: 6680496347741154311}
   m_Layer: 0
   m_Name: Enemy02_DiveDrift
   m_TagString: Untagged

@@ -180,6 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMissile
   explosionPrefab: {fileID: 317065124193590607, guid: 9ead8324b7b0d864db472a7e2ec52b13, type: 3}
+  particlePrefab: {fileID: 419539167809130071, guid: 3b6dbb41dbe34a84eacf809ddef382c4, type: 3}
+  smokeOffset: {x: 0, y: -0.35}
   damage: 3
   initialDelay: 0.4
   speed: 20
