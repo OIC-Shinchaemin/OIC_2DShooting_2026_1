@@ -174,7 +174,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -199,6 +199,8 @@ MonoBehaviour:
   playerRadius: 0
   minBounds: {x: 0, y: 0, z: 0}
   maxBounds: {x: 0, y: 0, z: 0}
+  explosionPrefab: {fileID: 317065124193590607, guid: 9ead8324b7b0d864db472a7e2ec52b13, type: 3}
+  initialHealth: 30
   weaponLevel: 0
   weapons:
   - weapons:
@@ -206,14 +208,38 @@ MonoBehaviour:
       angle: 0
   - weapons:
     - offset: {x: -0.1, y: 0.5}
-      angle: 0
+      angle: -8
     - offset: {x: 0.1, y: 0.5}
-      angle: 0
+      angle: 8
   - weapons:
-    - offset: {x: -0.1, y: 0.5}
+    - offset: {x: -0.15, y: 0.5}
+      angle: -12
+    - offset: {x: 0, y: 0.5}
       angle: 0
-    - offset: {x: 0.1, y: 0.5}
+    - offset: {x: 0.15, y: 0.5}
+      angle: 12
+  - weapons:
+    - offset: {x: -0.3, y: 0.5}
+      angle: -24
+    - offset: {x: -0.15, y: 0.5}
+      angle: -12
+    - offset: {x: 0, y: 0.5}
       angle: 0
+    - offset: {x: 0.15, y: 0.5}
+      angle: 12
+    - offset: {x: 0.3, y: 0.5}
+      angle: 24
+  missileCount: 0
+  pMissile: {fileID: 4377765320284911321, guid: e62f9ef448988d140be75520a0399409, type: 3}
+  missiles:
+  - offset: {x: -1, y: 0}
+    angle: -5
+  - offset: {x: -0.5, y: 0}
+    angle: 0
+  - offset: {x: 0.5, y: 0}
+    angle: 0
+  - offset: {x: 1, y: 0}
+    angle: 5
   pBullet: {fileID: 1131234508481519837, guid: d5d0f922dc09b554ab541ad5bae135e0, type: 3}
   bulletSpeed: 5
   bulletParent: {fileID: 0}

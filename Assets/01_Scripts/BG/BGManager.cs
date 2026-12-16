@@ -1,11 +1,10 @@
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 // <summary>
-// BGManager�N���X�́A�w�i�̊Ǘ����s�����߂̃X�N���v�g�ł��B
+// BGManagerクラスは、背景の管理を行うためのスクリプトです。
 public class BGManager : MonoBehaviour
 {
-    // �w�i��GameObject���i�[����z��
+    // 背景のGameObjectを格納する配列
     [SerializeField] private GameObject[] backgrounds;
         
     void Start()

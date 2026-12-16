@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -5,11 +6,12 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CircleCollider2D))]
 [RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(SpriteRenderer))]
 public class PlayerController : MonoBehaviour
 {
     private float h, v;
 
-    [Header("ê›íË")]
+    [Header("Ë®≠ÂÆö")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator ac;
@@ -17,12 +19,26 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float playerRadius;
     [SerializeField] private Vector3 minBounds, maxBounds;
 
-    [Header("ïêäÌ")]
+    [Header("‰ΩìÂäõ")]
+    [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private int initialHealth = 30;
+    private int health;
+    private SpriteRenderer sr;
+    private Color originalColor;
+    private Color flashColor = new Color(1f, 0.5f, 0.5f, 0.4f);
+    private bool isInvincible;
+
+    [Header("Ê≠¶Âô®")]
     [SerializeField] private int weaponLevel;
     [SerializeField]
     private WeaponGroup[] weapons;
 
-    [Header("íe")]
+    [Header("„Éü„Çµ„Ç§„É´")]
+    [SerializeField] private int missileCount;
+    [SerializeField] private GameObject pMissile;
+    [SerializeField] private Weapon[] missiles;
+
+    [Header("Âºæ")]
     [SerializeField] private GameObject pBullet;
     [SerializeField] private float bulletSpeed;
     [SerializeField] private Transform bulletParent;
@@ -31,6 +47,9 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         InitializeData();
+        sr = GetComponent<SpriteRenderer>();
+        originalColor = sr.color;
+        health = initialHealth;
         //InitializeWeapon();
     }
 
@@ -54,11 +73,11 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // ì¸óÕÇÇ∆Ç¡ÇƒÇ≠ÇÈ
+        // ÂÖ•Âäõ„Çí„Å®„Å£„Å¶„Åè„Çã
         HandleInput();
         HandleFire();
 
-        // ÉAÉjÉÅÅ[ÉVÉáÉìçXêV
+        // „Ç¢„Éã„É°„Éº„Ç∑„Éß„É≥Êõ¥Êñ∞
         UpdateAnimator();
     }
 
@@ -66,7 +85,12 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.CompareTag("Power"))
         {
-            weaponLevel++;
+            weaponLevel = Mathf.Clamp(weaponLevel + 1, 0, weapons.Length - 1);
+            Destroy(collision.gameObject);
+        }
+        else if (collision.CompareTag("MissileUp"))
+        {
+            missileCount++;
             Destroy(collision.gameObject);
         }
     }
@@ -80,6 +104,15 @@ public class PlayerController : MonoBehaviour
                 weapon.Fire(pBullet, transform.position,
                     bulletSpeed,bulletParent);
             }
+        }
+
+        if (missileCount > 0 && pMissile != null && Input.GetButtonDown("Fire3"))
+        {
+            foreach (var missile in missiles)
+            {
+                missile.Fire(pMissile, transform.position, 0f, bulletParent);
+            }
+            missileCount--;
         }
     }
 
@@ -112,10 +145,10 @@ public class PlayerController : MonoBehaviour
     private void PassBounds(Vector2 nv)
     {
         Vector2 np = transform.position;
-        //ç∂ÇÃêßå¿
+        //Â∑¶„ÅÆÂà∂Èôê
         if ((transform.position.x < minBounds.x) && nv.x < 0)
             np.x = maxBounds.x + playerRadius;
-        //ç∂ÇÃêßå¿
+        //Âè≥„ÅÆÂà∂Èôê
         else if ((transform.position.x > maxBounds.x) && nv.x > 0)
             np.x = minBounds.x - playerRadius;
 
@@ -125,22 +158,61 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 ClampWithinBounds(Vector2 nv)
     {
-        //ç∂ÇÃêßå¿
+        //Â∑¶„ÅÆÂà∂Èôê
         if (((transform.position.x - playerRadius < minBounds.x) && nv.x < 0) ||
-        //âEÇÃêßå¿
+        //Âè≥„ÅÆÂà∂Èôê
             ((transform.position.x + playerRadius > maxBounds.x) && nv.x > 0))
         {
             nv.x = 0;
         }
 
-        // â∫ÇÃêßå¿
+        // ‰∏ã„ÅÆÂà∂Èôê
         if (((transform.position.y - playerRadius < minBounds.y) && nv.y < 0) ||
-        // è„ÇÃêßå¿
+        // ‰∏ä„ÅÆÂà∂Èôê
             ((transform.position.y + playerRadius > maxBounds.y) && nv.y > 0))
         {
             nv.y = 0;
         }
 
         return nv;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (isInvincible)
+        {
+            return;
+        }
+
+        health = Mathf.Max(health - damage, 0);
+        if (health <= 0)
+        {
+            if (explosionPrefab != null)
+            {
+                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            }
+            Destroy(gameObject);
+            return;
+        }
+
+        StartCoroutine(FlashCoroutine());
+    }
+
+    private IEnumerator FlashCoroutine()
+    {
+        isInvincible = true;
+        float elapsedTime = 0f;
+        float flashDuration = 0.5f;
+        float flashInterval = 0.02f;
+
+        while (elapsedTime < flashDuration)
+        {
+            sr.color = sr.color == originalColor ? flashColor : originalColor;
+            yield return new WaitForSeconds(flashInterval);
+            elapsedTime += flashInterval;
+        }
+
+        sr.color = originalColor;
+        isInvincible = false;
     }
 }

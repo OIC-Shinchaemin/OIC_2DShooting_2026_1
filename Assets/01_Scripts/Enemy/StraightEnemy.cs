@@ -1,10 +1,8 @@
 using UnityEngine;
 
-// TODO : Œã‚Å’Ç‰Á‚µ‚½‚¢‚±‚Æ‚ ‚ê‚Î’Ç‰Á‚·‚é
-public class Enemy01 : EnemyBase
+// TODO : å¾Œã§è¿½åŠ ã—ãŸã„ã“ã¨ã‚ã‚Œã°è¿½åŠ ã™ã‚‹
+public class StraightEnemy : EnemyBase
 {
-
-
     protected override void Start()
     {
         base.Start();
@@ -13,7 +11,5 @@ public class Enemy01 : EnemyBase
     protected override void Update()
     {
         base.Update();
-       
     }
-    
 }

@@ -1,23 +1,23 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+/// <summary>
+/// 現在のX移動を保ったまま、サイン波の横揺れ（差分オフセット）を加えるコンポーネント。
+/// </summary>
 public class SinCurve : MonoBehaviour
 {
     [SerializeField] private float amplitude = 0.8f;
     [SerializeField] private float frequency = 3f;
-    [SerializeField] private float initXPos;
-    [SerializeField] private float timer;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        initXPos = transform.position.x;
-    }
+    private float timer;
+    private float prevOffsetX;
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         timer += Time.deltaTime;
-        transform.position = new Vector3(initXPos + +Mathf.Sin(timer * frequency) * amplitude, transform.position.y, transform.position.z);
+        float currentOffsetX = Mathf.Sin(timer * frequency) * amplitude;
+        float deltaX = currentOffsetX - prevOffsetX;
+        prevOffsetX = currentOffsetX;
+
+        transform.position += new Vector3(deltaX, 0f, 0f);
     }
 }

@@ -1,15 +1,23 @@
 using UnityEngine;
 
-public class Enemy02 : EnemyBase
+public class DiveDriftEnemy : EnemyBase
 {
+    private enum State
+    {
+        Advance,   // 前進
+        DriftAway, // 上方向に離脱
+    }
+    private State state;
+
     [SerializeField] private float advanceLine = -3f;
     [SerializeField] private float driftGravity = 9.8f;
     [SerializeField] private Vector2 advancedVelocity;
-    [SerializeField] private Vector2 currentVelocity;
+    private Vector2 currentVelocity;
 
     protected override void Start()
     {
         base.Start();
+        state = State.Advance;
         currentVelocity = startVelocity;
     }
 
@@ -24,29 +32,27 @@ public class Enemy02 : EnemyBase
     {
         switch (state)
         {
-            // Advanced 
-            case State.State0:
+            case State.Advance:
                 AdvanceMove();
                 break;
-            // DriftAway
-            case State.State1:
+            case State.DriftAway:
                 DriftAwayMove();
-                break;
-            default:
                 break;
         }
     }
+
     private void AdvanceMove()
     {
         if (transform.position.y < advanceLine)
         {
-            float xVel = transform.position.x < playerTransform.position.x
+            float xVel = (playerTransform != null && transform.position.x < playerTransform.position.x)
                 ? advancedVelocity.x : -advancedVelocity.x;
             currentVelocity = new Vector2(xVel, advancedVelocity.y);
-            // state��DriftAway�ɕύX
-            state = State.State1;
+            // stateをDriftAwayに変更
+            state = State.DriftAway;
         }
     }
+
     private void DriftAwayMove()
     {
         currentVelocity.y += driftGravity * Time.deltaTime;
