@@ -10,7 +10,6 @@ public class SwitchbackEnemy : EnemyBase
     }
     private State state;
 
-    [SerializeField] private float turnBackLineY = -3f;
     [SerializeField] private Vector2 backVelocity = new Vector2(1f, 3f);
     [SerializeField] private float reAdvanceLineY = 4f;
     [SerializeField] private Vector2 reAdvanceVelocity = new Vector2(0f, -5f);
@@ -47,9 +46,9 @@ public class SwitchbackEnemy : EnemyBase
 
     private void AdvanceMove()
     {
-        if (transform.position.y < turnBackLineY)
+        if (playerTransform != null && transform.position.y < playerTransform.position.y)
         {
-            float xVel = (playerTransform != null && transform.position.x < playerTransform.position.x)
+            float xVel = transform.position.x < playerTransform.position.x
                 ? backVelocity.x : -backVelocity.x;
             currentVelocity = new Vector2(xVel, backVelocity.y);
             // stateをBackに変更

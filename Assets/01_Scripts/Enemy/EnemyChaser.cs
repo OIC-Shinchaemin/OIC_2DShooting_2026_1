@@ -14,15 +14,15 @@ public class EnemyChaser : EnemyBase
     [SerializeField] private float speed = 2f;
     [SerializeField] private float rotateSpeed = 90f;
 
+    private float timer;
     private State state;
-    private float stateTimer;
 
     protected override void Start()
     {
         base.Start();
         state = State.Advance;
-        stateTimer = advanceDuration;
-        rb.linearVelocity = -transform.up * speed;
+        timer = advanceDuration;
+        rb.linearVelocity = Vector2.down * speed;
     }
 
     protected override void UpdateState()
@@ -36,48 +36,65 @@ public class EnemyChaser : EnemyBase
                 ChaseMove();
                 break;
             case State.ReAdvance:
-                ReAdvanceMove();
                 break;
+        }
+    }
+
+    private void UpdateStateTimer(State nextState, float nextDuration = 0f)
+    {
+        timer -= Time.deltaTime;
+        if (timer <= 0f)
+        {
+            state = nextState;
+            if (nextDuration > 0f)
+            {
+                timer = nextDuration;
+            }
         }
     }
 
     private void AdvanceMove()
     {
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f)
-        {
-            state = State.Chase;
-            stateTimer = chaseDuration;
-        }
+        UpdateStateTimer(State.Chase, chaseDuration);
     }
 
     private void ChaseMove()
     {
-        if (playerTransform != null)
+        UpdateStateTimer(State.ReAdvance);
+        if (state == State.ReAdvance)
         {
-            Vector2 currentDirection = -transform.up;
-            Vector2 directionToPlayer = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
-            float cross = currentDirection.x * directionToPlayer.y - currentDirection.y * directionToPlayer.x;
-            float dot = Mathf.Clamp(Vector2.Dot(currentDirection, directionToPlayer), -1f, 1f);
-            float angle = Mathf.Acos(dot) * Mathf.Rad2Deg;
-            float rotateAngle = Mathf.Min(rotateSpeed * Time.deltaTime, angle);
-            float turnDirection = Mathf.Sign(cross);
-            if (turnDirection == 0f && dot < 0f)
-            {
-                turnDirection = 1f;
-            }
-            transform.Rotate(0f, 0f, turnDirection * rotateAngle);
+            return;
         }
 
-        rb.linearVelocity = -transform.up * speed;
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f)
-        {
-            state = State.ReAdvance;
-        }
+        RotateTowardsPlayer();
+        MoveForward();
     }
 
-    private void ReAdvanceMove()
+    private void RotateTowardsPlayer()
+    {
+        if (playerTransform == null)
+        {
+            return;
+        }
+
+        Vector2 currentDirection = -transform.up;
+        Vector2 directionToPlayer = (playerTransform.position - transform.position).normalized;
+        float cross = currentDirection.x * directionToPlayer.y
+            - currentDirection.y * directionToPlayer.x;
+        float dot = Mathf.Clamp(Vector2.Dot(currentDirection, directionToPlayer), -1f, 1f);
+        float angleToPlayer = Mathf.Acos(dot) * Mathf.Rad2Deg;
+        float rotateAngle = Mathf.Min(rotateSpeed * Time.deltaTime, angleToPlayer);
+        float turnDirection = Mathf.Sign(cross);
+
+        if (turnDirection == 0f && dot < 0f)
+        {
+            turnDirection = 1f;
+        }
+
+        transform.Rotate(0f, 0f, turnDirection * rotateAngle);
+    }
+
+    private void MoveForward()
     {
         rb.linearVelocity = -transform.up * speed;
     }
